@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestión de Empleados</title>
+</head>
+<body>
+  <h1>Gestión de Empleados</h1>
+
+  <!-- Formulario para crear empleado -->
+  <form id="employee-form">
+    <input type="text" name="first_name" placeholder="Nombre" required>
+    <input type="text" name="last_name" placeholder="Apellido" required>
+    <input type="date" name="birth_date" required>
+    <select name="gender" required>
+      <option value="M">Masculino</option>
+      <option value="F">Femenino</option>
+    </select>
+    <input type="date" name="hire_date" required>
+    <button type="submit">Agregar</button>
+  </form>
+
+  <hr>
+
+  <!-- Contenedor donde se renderizará la lista -->
+  <div id="employees-container"></div>
+
+  <!-- Template de Handlebars -->
+  <script id="employees-template" type="text/x-handlebars-template">
+    <ul>
+      {{#each employees}}
+        <li>
+          {{first_name}} {{last_name}} ({{emp_no}})
+          <button onclick="deleteEmployee({{emp_no}})">❌</button>
+        </li>
+      {{/each}}
+    </ul>
+  </script>
+
+  <!-- 1. Primero carga Handlebars -->
+  <script src="https://cdn.jsdelivr.net/npm/handlebars@latest/dist/handlebars.min.js"></script>
+
+  <!-- 2. Luego tu lógica -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
